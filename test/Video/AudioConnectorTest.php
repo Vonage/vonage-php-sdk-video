@@ -100,7 +100,8 @@ class AudioConnectorTest extends TestCase
             'headers' => [
                 'key1' => 'value'
             ],
-            'audioRate' => 8000
+            'audioRate' => 8000,
+            'subscriptionMode' => 'selected'
         ];
 
         $websocketConfig = new WebsocketOptions($websocketConfig);
