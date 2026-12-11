@@ -42,7 +42,7 @@ class WebsocketOptionsTest extends TestCase
             ]);
 
             $this->assertSame($subscriptionMode, $options->getSubscriptionMode());
-            $this->assertSame($subscriptionMode, $options->toArray()['subscription_mode']);
+            $this->assertSame($subscriptionMode, $options->toArray()['subscriptionMode']);
         }
     }
 
