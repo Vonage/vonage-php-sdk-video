@@ -18,6 +18,8 @@ class WebsocketOptions implements ArrayHydrateInterface
 
     protected bool $bidirectional = false;
 
+    protected ?string $subscriptionMode = null;
+
     public function __construct($data = [])
     {
         $this->fromArray($data);
@@ -31,6 +33,32 @@ class WebsocketOptions implements ArrayHydrateInterface
     public function setBidirectional(bool $bidirectional): self
     {
         $this->bidirectional = $bidirectional;
+        return $this;
+    }
+
+    /**
+     * Returns the subscription mode used for the WebSocket connection.
+     *
+     * `selected` subscribes to the configured streams, `all` subscribes to every stream,
+     * and `none` subscribes to no streams. If omitted, the API uses the legacy streams behavior.
+     */
+    public function getSubscriptionMode(): ?string
+    {
+        return $this->subscriptionMode;
+    }
+
+    /**
+     * Sets the subscription mode used for the WebSocket connection.
+     *
+     * @throws \InvalidArgumentException If the mode is not selected, all, or none.
+     */
+    public function setSubscriptionMode(string $subscriptionMode): self
+    {
+        if (!in_array($subscriptionMode, ['selected', 'all', 'none'], true)) {
+            throw new \InvalidArgumentException('Subscription mode must be selected, all, or none');
+        }
+
+        $this->subscriptionMode = $subscriptionMode;
         return $this;
     }
 
@@ -103,6 +131,10 @@ class WebsocketOptions implements ArrayHydrateInterface
             $this->bidirectional = (bool)$data['bidirectional'];
         }
 
+        if (isset($data['subscriptionMode'])) {
+            $this->setSubscriptionMode($data['subscriptionMode']);
+        }
+
         return $this;
     }
 
@@ -126,6 +158,10 @@ class WebsocketOptions implements ArrayHydrateInterface
 
         if ($this->bidirectional) {
             $data['bidirectional'] = $this->getBidirectional();
+        }
+
+        if ($this->subscriptionMode !== null) {
+            $data['subscriptionMode'] = $this->getSubscriptionMode();
         }
 
         return $data;

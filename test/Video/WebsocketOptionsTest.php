@@ -32,4 +32,27 @@ class WebsocketOptionsTest extends TestCase
         $this->assertSame($options, $options->setBidirectional(true));
         $this->assertTrue($options->getBidirectional());
     }
+
+    public function testSubscriptionModeOptionCanBeSetAndRetrieved()
+    {
+        foreach (['selected', 'all', 'none'] as $subscriptionMode) {
+            $options = new WebsocketOptions([
+                'uri' => 'wss://example.com',
+                'subscriptionMode' => $subscriptionMode
+            ]);
+
+            $this->assertSame($subscriptionMode, $options->getSubscriptionMode());
+            $this->assertSame($subscriptionMode, $options->toArray()['subscriptionMode']);
+        }
+    }
+
+    public function testSubscriptionModeRejectsInvalidValues()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new WebsocketOptions([
+            'uri' => 'wss://example.com',
+            'subscriptionMode' => 'invalid'
+        ]);
+    }
 }
